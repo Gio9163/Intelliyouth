@@ -1,0 +1,204 @@
+IntelliYouth : An AI-Powered Barangay Profiling and Predictive Program Recommendation System
+Project Description
+This project aims to develop a barangay-level youth profiling system enhanced with artificial intelligence (AI) capabilities. The system will collect, store, and manage youth demographic and socio-economic information, allowing barangay officials to make data-driven decisions. Leveraging AI, it will analyze youth profiles, predict needs, and recommend appropriate programs such as scholarships, livelihood assistance, skills training, or job placement opportunities. It will also feature predictive analytics, natural language search, and intelligent data visualization, enabling faster data retrieval, accurate recommendations, and effective youth development planning.
+Project Proponent
+
+
+
+
+
+
+Project Objectives
+General Objective
+The primary objective of this study is to design, develop, and implement
+IntelliYouth: An AI-Powered Barangay Profiling and Predictive Program Recommendation System that enables local government units, particularly Barangay San Jose, Norala, South Cotabato, to efficiently collect, analyze, and manage youth demographic and socio-economic data, while leveraging artificial intelligence to generate data-driven insights, forecast emerging community needs, and recommend tailored programs that promote inclusive and sustainable youth development.
+Specific Objectives
+To design and develop a centralized database system that securely collects and organizes youth demographic and socio-economic profiles within the barangay.
+To integrate artificial intelligence algorithms capable of analyzing collected data, identifying youth needs, and generating predictive insights on emerging community trends.
+To implement a recommendation engine that suggests targeted programs, projects, and activities to support evidence-based decision-making for barangay officials and sustainable youth development.
+V. Project Duration
+The proposed IntelliYouth: An AI-Powered Barangay Profiling and Predictive Program Recommendation System will be implemented over a two-month period from October 2025 to November 2025. The project will be divided into several key phases to ensure systematic and efficient development:
+
+
+
+This schedule ensures that all project milestones are achieved within the targeted timeframe, allowing sufficient time for design, development, evaluation, and presentation.
+VI. Budgetary Requirements
+The estimated budget for the development and implementation of IntelliYouth includes the necessary hardware, software tools, and other essential resources required throughout the project’s execution. This budget ensures the efficient completion of all development phases, testing, and deployment activities.
+
+Total Estimated Budget: ₱37,400.00
+
+VII. Review of Related Literature
+This section presents relevant literature and studies that serve as the foundation for the development of IntelliYouth: An AI-Powered Barangay Profiling and Predictive Program Recommendation System. The review is arranged thematically and chronologically, beginning with broader studies on artificial intelligence (AI) in governance, followed by predictive analytics, data profiling, visualization, and localized systems applied in the Philippine setting.
+ Smith and Lee (2021) highlighted the transformative role of artificial intelligence in local governance. Their study demonstrated that AI tools enable local government units to automate data analysis, improve accuracy, and optimize decision-making processes. This finding supports the objective of IntelliYouth, which seeks to assist barangay officials in making data-driven decisions through AI-powered insights.
+  Chen, Zhang, and Li (2020) developed a predictive analytics framework for social welfare and development planning. Their research showed that AI models could forecast community needs and guide the implementation of targeted intervention programs. This study directly supports IntelliYouth’s predictive analytics feature, which aims to recommend appropriate youth programs such as scholarships and skills training based on demographic and socio-economic data.
+  Williams and Patel (2019) designed an intelligent information system that utilizes AI to profile youth according to educational attainment, employment status, and socio-economic conditions. The study found that AI-driven profiling systems enhance inclusivity and equity in youth services by ensuring that programs reach the right beneficiaries. This aligns with IntelliYouth’s profiling component, which categorizes youth data for fair and accurate program recommendations.
+  Anderson (2022) emphasized the importance of AI-driven data visualization tools in supporting local government operations. According to the study, interactive dashboards improve the interpretation of large datasets and promote faster, evidence-based decisions. This principle underpins IntelliYouth’s intelligent data visualization module, designed to make youth information more accessible and understandable to barangay officials.
+  Rahman, Hoque, and Karim (2021) developed a machine learning model for predicting scholarship eligibility among rural students. Their research concluded that AI-based predictions improve transparency and fairness in scholarship distribution. Similarly, IntelliYouth integrates predictive analytics to identify qualified youth beneficiaries for scholarship, employment, and livelihood programs.
+  Dela Cruz and Santos (2018) created a Barangay Management Information System (BMIS) that automates resident profiling and record management. Their study revealed that automation minimizes redundancy, enhances data accuracy, and facilitates better record organization. This study provides the foundation for IntelliYouth’s barangay-level youth profiling system.
+  Reyes (2019) developed a youth profiling and monitoring database for local government units to improve access to demographic and program-related data. The system streamlined data retrieval and supported efficient monitoring of youth activities. This concept strengthens IntelliYouth’s data management feature, ensuring accurate and organized profiling of youth beneficiaries.
+  Gonzales and Villanueva (2022) examined how artificial intelligence can be integrated into barangay decision-support systems. Their findings indicated that AI-based tools enable local leaders to anticipate needs and provide data-driven solutions to community problems. This supports IntelliYouth’s objective of enhancing decision-making through AI-generated program recommendations.
+  Mendoza, Cruz, and Tan (2020) explored the application of data mining techniques to socio-economic data in selected barangays in Mindanao. Their study demonstrated that automated data analysis helps identify vulnerable groups and supports targeted interventions. This research reinforces IntelliYouth’s data analytics component, which focuses on identifying youth needs within the barangay.
+  Lastly, Alvarez and Ramos (2023) analyzed e-governance platforms that promote youth participation in community development. Their study revealed that digital systems improve transparency, inclusivity, and engagement between local governments and citizens. This aligns with IntelliYouth’s advocacy to strengthen youth involvement in governance through technology-driven platforms.
+  These studies emphasize that technology plays a crucial role in promoting evidence-based governance and sustainable youth development. Building on these insights, IntelliYouth bridges the gap between technology and community service by integrating AI-powered profiling, predictive analytics, and intelligent recommendations to assist barangay officials in creating proactive and data-informed youth programs.
+
+
+References
+Smith, A., & Lee, D. (2021). AI-based decision support systems in local governance: Opportunities and challenges. Government Technology Review, 14(2), 120–135.
+Chen, Y., Zhang, F., & Li, X. (2020). Predictive analytics for social development and community welfare planning. Journal of Artificial Intelligence Research, 45(4), 201–215.
+Williams, S., & Patel, R. (2019). Intelligent information systems for youth profiling and engagement. International Journal of Smart Technologies, 11(3), 89–102.
+Anderson, K. (2022). AI-powered data visualization and decision-making in public governance. International Journal of Data Science in Government, 10(3), 77–89.
+Rahman, M., Hoque, T., & Karim, R. (2021). Machine learning for predicting scholarship eligibility among rural students. Computational Education Review, 8(2), 115–128.
+Dela Cruz, J. P., & Santos, M. R. (2018). Barangay Management Information System for efficient local governance. Philippine Information and Computing Journal, 12(1), 33–41.
+Reyes, C. D. (2019). Development of a youth profiling and monitoring database for local government units. Journal of Local Government Information Systems, 6(1), 49–57.
+Gonzales, R. A., & Villanueva, C. D. (2022). Artificial intelligence integration in local decision support systems. Asian Journal of Information Technology and Governance, 7(2), 56–68.
+Mendoza, P. E., Cruz, A. L., & Tan, B. J. (2020). Socio-economic data mining for community development in Mindanao barangays. Mindanao Journal of Development Studies, 9(1), 22–34.
+Alvarez, M. L., & Ramos, J. C. (2023). E-governance and youth engagement platforms in local development. Philippine Journal of Information Systems, 15(2), 45–58.
+VIII. Features of the System
+  The IntelliYouth: An AI-Powered Barangay Profiling and Predictive Program Recommendation System is an intelligent platform designed to streamline youth data management and enhance barangay-level decision-making through artificial intelligence and predictive analytics. The system’s features are structured to support efficient profiling, accurate data analysis, and proactive program recommendation for youth development.
+
+1. User Management Module
+  This feature allows administrators to register, update, and manage users with role-based access controls. It ensures secure access to system functionalities based on user roles such as administrator, barangay official, or staff, promoting accountability and data security.
+
+2. Youth Profiling and Database Management
+  The system enables the digital collection and storage of youth demographic and socio-economic data, including age, education, occupation, income level, and interests. All information is stored in a centralized database for easy access, editing, and monitoring by authorized personnel.
+
+3. AI-Powered Predictive Analytics
+  Using machine learning algorithms, the system analyzes youth data patterns to predict potential needs such as scholarship eligibility, job placement, or skills training. This predictive feature helps barangay officials identify priority programs and allocate resources effectively.
+
+4. Intelligent Program Recommendation System
+  Based on AI analysis and data correlations, the system recommends appropriate programs tailored to the needs of individuals or groups. For example, unemployed youth may be suggested livelihood training, while students may receive scholarship recommendations.
+
+5. Interactive Data Visualization Dashboard
+  A graphical dashboard displays data insights through charts, graphs, and visual summaries. It allows users to easily interpret statistics such as education levels, employment rates, and participation in barangay programs, assisting in data-driven planning and evaluation.
+
+6. Report Generation and Export
+  This feature generates comprehensive reports, including youth demographic summaries, program outcomes, and statistical trends. Reports can be exported in multiple formats (PDF, Excel) for documentation and presentation purposes.
+
+7. Search and Filter Function
+  Users can perform advanced searches and filtering to quickly find specific youth records or categories based on attributes such as age, education, or occupation. This supports efficient data analysis and targeted interventions.
+
+8. Security and Data Privacy
+  The system incorporates data encryption, authentication, and secure login mechanisms to protect sensitive information in compliance with the Data Privacy Act of 2012. Access is restricted to authorized users only.
+
+9. Backup and Recovery
+  Automated database backup ensures data safety and quick recovery in case of technical issues or data loss. This guarantees continuity and reliability of the system.
+
+10. User-Friendly Interface
+  The system features a clean, intuitive interface designed for ease of navigation. It simplifies complex operations, making it accessible even to users with minimal technical experience.
+
+Summary
+  In summary, the IntelliYouth system integrates artificial intelligence, automation, and data analytics to provide a holistic youth profiling and program recommendation platform. These features collectively enhance efficiency, transparency, and accuracy in barangay youth development management.
+
+IX. Narrative Report of the System (Process Flow Discussion)
+  This section provides a narrative report on the process flow of the IntelliYouth system. It describes how users interact with the system, how data is processed, and how artificial intelligence contributes to the generation of program recommendations. The system follows a sequential yet flexible flow, ensuring organized data processing and user convenience.
+
+1. System Login and Authentication
+  The process begins with the login interface where users—barangay officials or system administrators—enter their credentials. The authentication module verifies user identity before granting access to system functionalities. This ensures security and prevents unauthorized access to sensitive youth data.
+
+2. Data Collection and Youth Profiling
+  Once logged in, the user can input youth demographic and socio-economic information through structured digital forms. Each profile includes personal details such as name, age, address, education, employment status, and interests. The data is automatically stored in the MySQL database for centralized management.
+
+3. Data Processing and Validation
+  After data entry, the system validates inputs to prevent duplication and ensure accuracy. This step ensures that only clean, verified, and consistent data are stored for analysis. Invalid or incomplete entries prompt user notifications for correction.
+
+4. AI Analysis and Predictive Modeling
+  The AI module processes the stored data using machine learning techniques. It identifies trends and patterns among youth records—such as correlations between education level and employment status—and generates predictive insights. These predictions help identify which youth groups are most likely to benefit from specific programs.
+
+5. Program Recommendation Generation
+  Based on the predictive analysis, the system automatically recommends appropriate barangay programs for individual or group profiles. For example, the AI may recommend livelihood programs for unemployed youth or scholarship opportunities for students with high academic performance.
+
+6. Data Visualization and Insights Display
+  The results of the analysis are presented in the Data Visualization Dashboard. Users can view graphical summaries of youth demographics, participation rates, and community trends. This helps officials quickly understand the youth situation and assess the impact of implemented programs.
+
+7. Report Generation and Export
+  Users can generate printable reports summarizing youth statistics, program recommendations, and predictive outcomes. These reports can be used for documentation, presentations, or submission to higher government authorities for funding and planning.
+
+8. Backup, Maintenance, and Security
+  The system includes a periodic backup process that stores all youth data securely. Administrators can restore data in case of system malfunction or data loss. Regular maintenance ensures smooth operation, and security protocols protect the integrity of stored information.
+
+9. End-User Utilization
+  Barangay officials use the system’s outputs—data analytics and program recommendations—to design, implement, and monitor youth development initiatives. This enables evidence-based decision-making, ensuring that interventions are relevant and impactful.
+
+Summary
+  The IntelliYouth system operates as a comprehensive cycle that begins with data collection and ends with intelligent decision support. Through AI-powered analytics, it transforms raw youth data into actionable insights. This narrative flow demonstrates how the system bridges the gap between data management and community development, empowering barangay leaders to implement strategic, data-driven youth programs.
+X. SYSTEM DIAGRAMS
+  This chapter illustrates the graphical representations of the IntelliYouth system’s design and functionality. System diagrams provide a visual understanding of how data flows within the system, how entities relate to each other, and how users interact with the different system components. These diagrams serve as blueprints for system development, ensuring a clear understanding of the architecture and operational logic.
+
+
+Description:
+External Entities:
+Barangay Officials – Input and retrieve youth data, access reports, and view recommendations.
+System Administrator – Manages user accounts, system configurations, and maintenance.
+Youth Individuals – Provide personal information for profiling and analysis.
+Data Flow Summary:
+Barangay officials submit youth data to the system.
+The system processes and stores data in the database.
+The AI module analyzes the data and returns program recommendations.
+Barangay officials and administrators retrieve reports and insights from the system.
+
+A. Data Flow Diagram (DFD – Level 1)
+  The Data Flow Diagram (Level 1) elaborates on the main processes within the system. It shows how data moves through the system’s subsystems such as data input, processing, storage, and output.
+Processes:
+User Authentication – Verifies credentials for secure system access.
+Youth Profiling – Collects and stores youth demographic and socio-economic data.
+AI Analysis – Processes stored data and predicts suitable programs.
+Recommendation Generation – Provides AI-based program suggestions.
+Report Generation – Produces analytical summaries and visual reports for officials.
+Data Stores:
+D1: Youth Database – Stores all youth profiles and demographic data.
+D2: Program Database – Contains available barangay programs.
+D3: User Accounts – Stores login credentials and access roles.
+B. Entity Relationship Diagram (ERD)
+
+Main Entities and Relationships:
+User (User_ID, Username, Password, Role)
+Each user has access to system functionalities based on their role.
+Relationship: One user can manage multiple records in the system.
+Youth_Profile (Youth_ID, Name, Age, Gender, Address, Education, Occupation, Skills, Income_Level)
+Represents individual youth records collected from the barangay.
+Relationship: One youth profile can be linked to multiple program recommendations.
+Program (Program_ID, Program_Name, Category, Description, Eligibility_Criteria)
+Lists available programs such as scholarships, livelihood, or training.
+Relationship: One program can be recommended to multiple youth profiles.
+Recommendation (Rec_ID, Youth_ID, Program_ID, AI_Score, Date_Recommended)
+Stores AI-generated recommendations linking youth and programs.
+Relationship: Connects Youth_Profile and Program through many-to-many linkage.
+Report (Report_ID, Generated_By, Date, Summary)
+Contains statistical data and summaries generated from the analysis.
+
+
+D. Use Case Diagram
+The Use Case Diagram illustrates the interaction between system users and the different functionalities of IntelliYouth. It identifies what the users can do and what processes they are involved in.
+Actors:
+System Administrator – Manages user accounts, performs backups, and maintains the system.
+Barangay Official – Inputs youth data, views analytics, and generates reports.
+Youth – Provides personal information for profiling.
+Main Use Cases:
+Login / Logout
+Manage User Accounts (Administrator)
+Input Youth Information (Barangay Official)
+Edit / Delete Youth Profile
+View Youth Database
+Run AI Analysis
+View Program Recommendations
+Generate and Print Reports
+Backup and Restore Data
+
+
+
+
+Actor: Barangay Official
+ ├── Input Youth Data
+ ├── View Recommendations
+ ├── Generate Reports
+ └── View Dashboard
+
+Actor: System Administrator
+ ├── Manage User Accounts
+ ├── Backup / Restore Data
+ └── Configure System Settings
+
+Actor: Youth
+ └── Submit Personal Information
+
+

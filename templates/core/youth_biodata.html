@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ youth.full_name }} - Youth Profile</title>
+    <link rel="stylesheet" href="{% static 'css/print.css' %}">
+</head>
+<body>
+<div class="biodata-container">
+    <header class="biodata-header">
+        <h1>IntelliYouth - Youth Profile</h1>
+        <p class="subtitle">{{ youth.full_name }} &nbsp;|&nbsp; Reg#: {{ youth.registration_number }}</p>
+    </header>
+
+    <section class="personal">
+        <h2>Personal Information</h2>
+        <div class="row">
+            <div><strong>Full Name:</strong> {{ youth.full_name }}</div>
+            <div><strong>Age:</strong> {{ youth.age }} years</div>
+            <div><strong>Gender:</strong> {{ youth.get_gender_display }}</div>
+            <div><strong>Birth Date:</strong> {{ youth.birth_date|date:"F d, Y"|default:'Not specified' }}</div>
+            <div><strong>Civil Status:</strong> {{ youth.get_civil_status_display }}</div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <h2>Contact Information</h2>
+        <div class="row">
+            <div><strong>Contact Number:</strong> {{ youth.contact_number|default:'Not specified' }}</div>
+            <div><strong>Email:</strong> {{ youth.email|default:'Not specified' }}</div>
+            <div><strong>Address:</strong> {{ youth.address }}</div>
+            <div><strong>Barangay:</strong> {{ youth.barangay }}</div>
+        </div>
+    </section>
+
+    <section class="education">
+        <h2>Education & Occupation</h2>
+        <div class="row">
+            <div><strong>Education Level:</strong> {{ youth.get_education_display }}</div>
+            <div><strong>School:</strong> {{ youth.school_name|default:'Not specified' }}</div>
+            <div><strong>Occupation:</strong> {{ youth.get_occupation_display }}</div>
+            <div><strong>Employer:</strong> {{ youth.employer|default:'Not specified' }}</div>
+            <div><strong>Monthly Income:</strong> ₱{{ youth.monthly_income|floatformat:2 }}</div>
+            <div><strong>Income Level:</strong> {{ youth.get_income_level_display }}</div>
+        </div>
+    </section>
+
+    <section class="skills">
+        <h2>Skills & Interests</h2>
+        <div class="row">
+            <div><strong>Skills:</strong>
+                {% if youth.skills %}
+                    {{ youth.skills }}
+                {% else %}
+                    Not specified
+                {% endif %}
+            </div>
+            <div><strong>Interests:</strong>
+                {% if youth.interests %}
+                    {{ youth.interests }}
+                {% else %}
+                    Not specified
+                {% endif %}
+            </div>
+            <div><strong>Talents:</strong> {{ youth.talents|default:'Not specified' }}</div>
+            <div><strong>Aspirations:</strong> {{ youth.aspirations|default:'Not specified' }}</div>
+        </div>
+    </section>
+
+    <section class="family">
+        <h2>Family</h2>
+        <div class="row">
+            <div><strong>Father's Name:</strong> {{ youth.father_name|default:'Not specified' }}</div>
+            <div><strong>Mother's Name:</strong> {{ youth.mother_name|default:'Not specified' }}</div>
+            <div><strong>Guardian:</strong> {{ youth.guardian_name|default:'Not specified' }}</div>
+            <div><strong>Family Income:</strong> ₱{{ youth.family_income|floatformat:2 }}</div>
+            <div><strong>Siblings:</strong> {{ youth.number_of_siblings }}</div>
+        </div>
+    </section>
+
+    <footer class="biodata-footer">
+        <div>Generated: {{ now|default:None }}</div>
+        <div>IntelliYouth System</div>
+    </footer>
+</div>
+
+<script>
+    // Auto trigger print dialog when opened in new window
+    window.onload = function(){
+        try { window.print(); } catch(e) {}
+    };
+</script>
+</body>
+</html>

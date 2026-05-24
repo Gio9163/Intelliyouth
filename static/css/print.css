@@ -1,0 +1,18 @@
+/* Printable biodata styles */
+body { font-family: Arial, sans-serif; color: #111; background: #fff; margin: 0; padding: 20px; }
+.biodata-container { max-inline-size: 800px; margin: 0 auto; }
+.biodata-header { text-align: center; margin-block-end: 12px; }
+.biodata-header h1 { margin: 0; font-size: 20px; color: #333; }
+.biodata-header .subtitle { margin: 4px 0 0; color: #666; }
+section { margin-block-end: 12px; }
+section h2 { font-size: 14px; margin: 0 0 8px; color: #222; border-block-end: 1px solid #e6e6e6; padding-block-end: 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.row div { flex: 1 1 48%; min-inline-size: 200px; }
+.biodata-footer { margin-block-start: 16px; font-size: 12px; color: #666; display:flex; justify-content:space-between; }
+
+/* Print specific */
+@media print {
+    body { margin: 0; padding: 0; }
+    .biodata-container { box-shadow: none; }
+    a, button { display: none !important; }
+}

@@ -1,0 +1,34 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Delete Program{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Delete Program</h4>
+                </div>
+                <div class="card-body">
+                    <p class="alert alert-warning">
+                        <strong>Are you sure you want to delete this program?</strong>
+                    </p>
+                    <div class="program-details mb-4">
+                        <h5>{{ program.name }}</h5>
+                        <p><strong>Category:</strong> {{ program.get_category_display }}</p>
+                        <p><strong>Status:</strong> {{ program.status }}</p>
+                        <p><strong>Current Participants:</strong> {{ program.current_participants }}</p>
+                    </div>
+                    <p class="text-muted">This action cannot be undone.</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Yes, Delete Program</button>
+                        <a href="{% url 'program_list' %}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

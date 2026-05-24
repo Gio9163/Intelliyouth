@@ -1,0 +1,161 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Contact Support - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-telephone-fill" style="font-size: 2.5rem; color: #667eea; margin-inline-end: 15px;"></i>
+                <div>
+                    <h1 class="mb-0">Contact Support</h1>
+                    <p class="text-muted mb-0">Get help when you need it</p>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+
+    <!-- Support Channels -->
+    <div class="row mb-5">
+        {% for channel in support_channels %}
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-{{ channel.icon }}" style="font-size: 3rem; color: #667eea; margin-block-end: 15px;"></i>
+                    <h5 class="card-title">{{ channel.title }}</h5>
+                    <p class="card-text text-muted small">{{ channel.hours }}</p>
+                    <p class="card-text" style="font-weight: 600; color: #667eea; font-size: 1.1rem;">
+                        {{ channel.contact }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Support Hours -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-clock-history text-info"></i> Support Hours
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Regular Support</h6>
+                            <p class="mb-0">Monday - Friday: 8:00 AM - 5:00 PM</p>
+                            <p>Saturday - Sunday: Closed</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Emergency Support</h6>
+                            <p class="mb-0">Available for critical system issues</p>
+                            <p>Contact: admin@intelliyouth.gov.ph</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Response Time -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-hourglass-split text-warning"></i> Expected Response Times
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="d-flex mb-3">
+                                <div class="me-3">
+                                    <span class="badge bg-danger">URGENT</span>
+                                </div>
+                                <div>
+                                    <strong>Critical Issues</strong>
+                                    <p class="text-muted mb-0 small">1-2 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex mb-3">
+                                <div class="me-3">
+                                    <span class="badge bg-warning">HIGH</span>
+                                </div>
+                                <div>
+                                    <strong>High Priority</strong>
+                                    <p class="text-muted mb-0 small">4-8 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex mb-3">
+                                <div class="me-3">
+                                    <span class="badge bg-success">NORMAL</span>
+                                </div>
+                                <div>
+                                    <strong>Standard Support</strong>
+                                    <p class="text-muted mb-0 small">24-48 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Common Issues -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-0">
+                    <h5 class="mb-0">
+                        <i class="bi bi-exclamation-triangle-fill text-warning"></i> Troubleshooting Tips
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Before Contacting Support, Try:</h6>
+                            <ul class="small">
+                                <li>Clear your browser cache and cookies</li>
+                                <li>Try a different browser</li>
+                                <li>Check your internet connection</li>
+                                <li>Restart your computer</li>
+                                <li>Check the <a href="{% url 'help_faq' %}">FAQ page</a></li>
+                                <li>Review the <a href="{% url 'help_guide' %}">User Guide</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>When Reporting Issues, Include:</h6>
+                            <ul class="small">
+                                <li>Specific error message (if any)</li>
+                                <li>What you were trying to do</li>
+                                <li>Browser and operating system</li>
+                                <li>Your username</li>
+                                <li>Steps to reproduce the issue</li>
+                                <li>Screenshots (if applicable)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Help -->
+    <div class="row">
+        <div class="col-lg-12 text-center">
+            <p class="text-muted">
+                <a href="{% url 'help_guide' %}">← Back to User Guide</a> | 
+                <a href="{% url 'help_faq' %}">FAQ</a> | 
+                <a href="{% url 'help_about' %}">About IntelliYouth</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

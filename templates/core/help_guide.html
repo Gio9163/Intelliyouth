@@ -1,0 +1,80 @@
+{% extends 'core/base.html' %}
+
+{% block title %}User Guide - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="d-flex align-items-center mb-4">
+                <i class="bi bi-book-fill" style="font-size: 2.5rem; color: #667eea; margin-inline-end: 15px;"></i>
+                <div>
+                    <h1 class="mb-0">User Guide</h1>
+                    <p class="text-muted mb-0">Learn how to use IntelliYouth System</p>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+
+    <!-- Guide Sections -->
+    {% for section in guide_sections %}
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-0 py-3">
+                    <h4 class="mb-0">
+                        <i class="bi bi-{{ section.icon }}" style="color: #667eea;"></i>
+                        {{ section.title }}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for item in section.content %}
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex">
+                                <div class="badge bg-primary rounded-pill" style="block-size: fit-content; margin-inline-end: 15px;">
+                                    {{ forloop.counter }}
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">{{ item.step }}</h6>
+                                    <p class="mb-0 text-muted small">{{ item.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Quick Tips -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-star-fill text-warning"></i> Quick Tips
+                    </h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> Always keep youth profiles up-to-date for accurate recommendations</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> Fill in all required fields when creating or editing profiles</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> Review recommendations carefully before approving or rejecting</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success"></i> Export reports regularly for documentation and analysis</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Contact support if you encounter any issues or need additional help</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="row mb-5">
+        <div class="col-lg-12 text-center">
+            <p class="text-muted">Still have questions? <a href="{% url 'help_faq' %}">Check our FAQ</a> or <a href="{% url 'help_contact' %}">Contact Support</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

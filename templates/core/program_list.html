@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Programs - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Programs</h1>
+    <a href="{% url 'add_program' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add Program
+    </a>
+</div>
+
+<div class="card shadow">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Available Programs</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Program Name</th>
+                        <th>Category</th>
+                        <th>Duration</th>
+                        <th>Age Range</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for program in programs %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'view_program' program.id %}" class="text-decoration-none">
+                                <strong class="text-primary">{{ program.name }}</strong>
+                            </a><br>
+                            <small class="text-muted">{{ program.description|truncatechars:80 }}</small>
+                        </td>
+                        <td><span class="badge bg-info">{{ program.get_category_display }}</span></td>
+                        <td>{{ program.duration|default:"Not specified" }}</td>
+                        <td>{{ program.min_age|default:"N/A" }} - {{ program.max_age|default:"N/A" }} years</td>
+                        <td>
+                            <span class="badge {% if program.status == 'ACTIVE' %}bg-success{% elif program.status == 'UPCOMING' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                {{ program.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'view_program' program.id %}" class="btn btn-sm btn-info" title="View Details">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+                            <a href="{% url 'edit_program' program.id %}" class="btn btn-sm btn-warning" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{% url 'delete_program' program.id %}" class="btn btn-sm btn-danger" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <div class="text-muted">
+                                <i class="bi bi-list-task display-4"></i><br>
+                                No programs found. <a href="{% url 'add_program' %}">Add your first program</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

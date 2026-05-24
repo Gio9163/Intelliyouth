@@ -1,0 +1,50 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Delete {{ youth.full_name }} - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header py-3 bg-danger text-white">
+                <h6 class="m-0 font-weight-bold">
+                    <i class="bi bi-exclamation-triangle"></i> Confirm Deletion
+                </h6>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <i class="bi bi-person-x text-danger fa-4x"></i>
+                    <h3 class="mt-3">Delete {{ youth.full_name }}?</h3>
+                    <p class="text-muted">
+                        This action cannot be undone. All profile data, recommendations, 
+                        and applications associated with this youth will be permanently deleted.
+                    </p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6>Profile Details:</h6>
+                    <ul class="list-unstyled">
+                        <li><strong>Registration No:</strong> {{ youth.registration_number }}</li>
+                        <li><strong>Age:</strong> {{ youth.age }} years old</li>
+                        <li><strong>Education:</strong> {{ youth.get_education_display }}</li>
+                        <li><strong>Barangay:</strong> {{ youth.barangay }}</li>
+                        <li><strong>Registered:</strong> {{ youth.date_registered|date:"M d, Y" }}</li>
+                    </ul>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'view_youth' youth.id %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Yes, Delete Permanently
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

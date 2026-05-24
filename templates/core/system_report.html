@@ -1,0 +1,70 @@
+{% extends 'core/base.html' %}
+
+{% block title %}System AI Report - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 bg-info text-white">
+                <h6 class="m-0 font-weight-bold">
+                    <i class="bi bi-graph-up"></i> AI System Report
+                </h6>
+            </div>
+            <div class="card-body">
+                <h5>System Statistics</h5>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <i class="bi bi-people fa-2x text-primary"></i>
+                                <h3>{{ report.system_stats.youth.total }}</h3>
+                                <p class="text-muted">Total Youth</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <i class="bi bi-list-task fa-2x text-success"></i>
+                                <h3>{{ report.system_stats.programs.total }}</h3>
+                                <p class="text-muted">Total Programs</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <i class="bi bi-lightbulb fa-2x text-warning"></i>
+                                <h3>{{ report.system_stats.recommendations.total }}</h3>
+                                <p class="text-muted">Recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <i class="bi bi-check-circle fa-2x text-danger"></i>
+                                <h3>{{ report.system_stats.recommendations.acceptance_rate|floatformat:1 }}%</h3>
+                                <p class="text-muted">Acceptance Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{% url 'dashboard' %}" class="btn btn-primary">
+                        <i class="bi bi-arrow-left"></i> Back to Dashboard
+                    </a>
+                    <a href="{% url 'generate_recommendations' %}" class="btn btn-success">
+                        <i class="bi bi-robot"></i> Generate Recommendations
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

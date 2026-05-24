@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Add User - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Add New User</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Create User</button>
+            <a href="{% url 'user_list' %}" class="btn btn-secondary">Back to Users</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,372 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Edit Youth Profile - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="h3 d-inline-block mr-4">Edit Youth Profile - {{ youth.full_name }}</h1>
+            <a href="{% url 'view_youth' youth.id %}" class="btn btn-secondary">Back to Profile</a>
+        </div>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" class="needs-validation" novalidate>
+        {% csrf_token %}
+
+        <!-- Personal Information Section -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_first_name" class="form-label">{{ form.first_name.label }} *</label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}
+                            <div class="invalid-feedback d-block">{{ form.first_name.errors|first }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_last_name" class="form-label">{{ form.last_name.label }} *</label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}
+                            <div class="invalid-feedback d-block">{{ form.last_name.errors|first }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_middle_name" class="form-label">{{ form.middle_name.label }}</label>
+                        {{ form.middle_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_suffix" class="form-label">{{ form.suffix.label }}</label>
+                        {{ form.suffix }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="id_birth_date" class="form-label">{{ form.birth_date.label }}</label>
+                        {{ form.birth_date }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="id_age" class="form-label">{{ form.age.label }}</label>
+                        {{ form.age }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="id_gender" class="form-label">{{ form.gender.label }}</label>
+                        {{ form.gender }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_civil_status" class="form-label">{{ form.civil_status.label }}</label>
+                        {{ form.civil_status }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Information Section -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Contact Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_contact_number" class="form-label">{{ form.contact_number.label }}</label>
+                        {{ form.contact_number }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_email" class="form-label">{{ form.email.label }}</label>
+                        {{ form.email }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_facebook" class="form-label">{{ form.facebook.label }}</label>
+                        {{ form.facebook }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Address Information Section -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Address Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="id_house_number" class="form-label">{{ form.house_number.label }}</label>
+                        {{ form.house_number }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_street" class="form-label">{{ form.street.label }}</label>
+                        {{ form.street }}
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="id_purok" class="form-label">{{ form.purok.label }}</label>
+                        {{ form.purok }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_barangay" class="form-label">{{ form.barangay.label }}</label>
+                        {{ form.barangay }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_municipality" class="form-label">{{ form.municipality.label }}</label>
+                        {{ form.municipality }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_province" class="form-label">{{ form.province.label }}</label>
+                        {{ form.province }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_zip_code" class="form-label">{{ form.zip_code.label }}</label>
+                        {{ form.zip_code }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Information Section -->
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Education Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_education" class="form-label">{{ form.education.label }}</label>
+                        {{ form.education }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_school_name" class="form-label">{{ form.school_name.label }}</label>
+                        {{ form.school_name }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="id_course" class="form-label">{{ form.course.label }}</label>
+                        {{ form.course }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="id_year_level" class="form-label">{{ form.year_level.label }}</label>
+                        {{ form.year_level }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="id_last_grade_completed" class="form-label">{{ form.last_grade_completed.label }}</label>
+                        {{ form.last_grade_completed }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Occupation Information Section -->
+        <div class="card mb-4">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Occupation Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_occupation" class="form-label">{{ form.occupation.label }}</label>
+                        {{ form.occupation }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_employer" class="form-label">{{ form.employer.label }}</label>
+                        {{ form.employer }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_job_position" class="form-label">{{ form.job_position.label }}</label>
+                        {{ form.job_position }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_monthly_income" class="form-label">{{ form.monthly_income.label }}</label>
+                        {{ form.monthly_income }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills and Interests Section -->
+        <div class="card mb-4">
+            <div class="card-header" style="background-color: #6c757d; color: white;">
+                <h5 class="mb-0">Skills & Interests</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_skills" class="form-label">{{ form.skills.label }}</label>
+                        {{ form.skills }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_interests" class="form-label">{{ form.interests.label }}</label>
+                        {{ form.interests }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_talents" class="form-label">{{ form.talents.label }}</label>
+                        {{ form.talents }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_aspirations" class="form-label">{{ form.aspirations.label }}</label>
+                        {{ form.aspirations }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Background Section -->
+        <div class="card mb-4">
+            <div class="card-header" style="background-color: #20c997;">
+                <h5 class="mb-0">Family Background</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_father_name" class="form-label">{{ form.father_name.label }}</label>
+                        {{ form.father_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_father_occupation" class="form-label">{{ form.father_occupation.label }}</label>
+                        {{ form.father_occupation }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_mother_name" class="form-label">{{ form.mother_name.label }}</label>
+                        {{ form.mother_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_mother_occupation" class="form-label">{{ form.mother_occupation.label }}</label>
+                        {{ form.mother_occupation }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_guardian_name" class="form-label">{{ form.guardian_name.label }}</label>
+                        {{ form.guardian_name }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_guardian_contact" class="form-label">{{ form.guardian_contact.label }}</label>
+                        {{ form.guardian_contact }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_family_income" class="form-label">{{ form.family_income.label }}</label>
+                        {{ form.family_income }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_number_of_siblings" class="form-label">{{ form.number_of_siblings.label }}</label>
+                        {{ form.number_of_siblings }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Information Section -->
+        <div class="card mb-4">
+            <div class="card-header" style="background-color: #fd7e14;">
+                <h5 class="mb-0">Health Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_disability" class="form-label">{{ form.disability.label }}</label>
+                        {{ form.disability }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_medical_conditions" class="form-label">{{ form.medical_conditions.label }}</label>
+                        {{ form.medical_conditions }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Information Section -->
+        <div class="card mb-4">
+            <div class="card-header" style="background-color: #e83e8c;">
+                <h5 class="mb-0">Social Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_organization_membership" class="form-label">{{ form.organization_membership.label }}</label>
+                        {{ form.organization_membership }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_volunteer_experience" class="form-label">{{ form.volunteer_experience.label }}</label>
+                        {{ form.volunteer_experience }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Status Section -->
+        <div class="card mb-4">
+            <div class="card-header" style="background-color: #17a2b8;">
+                <h5 class="mb-0">Registration Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_registration_status" class="form-label">{{ form.registration_status.label }}</label>
+                        {{ form.registration_status }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="card">
+            <div class="card-body">
+                <button type="submit" class="btn btn-primary btn-lg">Update Youth Profile</button>
+                <a href="{% url 'view_youth' youth.id %}" class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+// Bootstrap form validation
+(function() {
+    'use strict';
+    window.addEventListener('load', function() {
+        var forms = document.getElementsByClassName('needs-validation');
+        var validation = Array.prototype.filter.call(forms, function(form) {
+            form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    }, false);
+})();
+</script>
+{% endblock %}

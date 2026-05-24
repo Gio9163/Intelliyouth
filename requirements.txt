@@ -1,0 +1,9 @@
+Django>=4.2,<6
+reportlab>=4.0.0
+openpyxl>=3.0.0
+scikit-learn>=1.0.0
+pandas>=1.5.0
+numpy>=1.23.0
+joblib>=1.2.0
+mysqlclient>=2.1.0
+pymysql>=1.0.0

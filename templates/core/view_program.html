@@ -1,0 +1,421 @@
+{% extends 'core/base.html' %}
+{% load dashboard_filters %}
+{% block title %}{{ program.name }} - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'program_list' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Programs
+    </a>
+</div>
+
+<div class="row">
+    <!-- Program Header Section -->
+    <div class="col-lg-8">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 bg-primary">
+                <h2 class="m-0 text-white">
+                    <i class="bi bi-briefcase"></i> {{ program.name }}
+                </h2>
+            </div>
+            <div class="card-body">
+                <!-- Status and Category Row -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">Status</label>
+                            <div>
+                                <span class="badge {% if program.status == 'ACTIVE' %}bg-success{% elif program.status == 'UPCOMING' %}bg-warning{% elif program.status == 'COMPLETED' %}bg-info{% else %}bg-secondary{% endif %} p-2">
+                                    {{ program.get_status_display }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">Category</label>
+                            <div>
+                                <span class="badge bg-info p-2">{{ program.get_category_display }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description Section -->
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-file-text"></i> Description
+                    </h5>
+                    <p class="text-muted" style="line-height: 1.6;">{{ program.description|linebreaks }}</p>
+                </div>
+
+                <!-- Objectives Section -->
+                {% if program.objectives %}
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-target"></i> Program Objectives
+                    </h5>
+                    <p class="text-muted" style="line-height: 1.6;">{{ program.objectives|linebreaks }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Eligibility Criteria Section -->
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-clipboard-check"></i> Eligibility Criteria
+                    </h5>
+                    <p class="text-muted" style="line-height: 1.6;">{{ program.eligibility_criteria|linebreaks }}</p>
+                </div>
+
+                <!-- Requirements Section -->
+                {% if program.requirements %}
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-list-check"></i> Requirements
+                    </h5>
+                    <p class="text-muted" style="line-height: 1.6;">{{ program.requirements|linebreaks }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Benefits Section -->
+                {% if program.benefits %}
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-gift"></i> Benefits
+                    </h5>
+                    <p class="text-muted" style="line-height: 1.6;">{{ program.benefits|linebreaks }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Program Details Card -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h5 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-info-circle"></i> Program Details
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">Duration</label>
+                            <p class="mb-0">{{ program.duration|default:"Not specified" }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">Age Range</label>
+                            <p class="mb-0">{{ program.min_age }} - {{ program.max_age }} years old</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">Funding Source</label>
+                            <p class="mb-0">{{ program.funding_source|default:"Not specified" }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">Start Date</label>
+                            <p class="mb-0">{{ program.start_date|date:"F d, Y"|default:"Not specified" }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">End Date</label>
+                            <p class="mb-0">{{ program.end_date|date:"F d, Y"|default:"Not specified" }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-bold text-muted">Venue</label>
+                            <p class="mb-0">{{ program.venue|default:"Not specified" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Members / Participants Section -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h5 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-people"></i> Program Members ({{ total_members }})
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card border-left-primary shadow py-2">
+                            <div class="card-body">
+                                <div class="text-primary text-uppercase small font-weight-bold">Total Members</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ total_members }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-left-success shadow py-2">
+                            <div class="card-body">
+                                <div class="text-success text-uppercase small font-weight-bold">Approved</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ approved_applications }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-left-warning shadow py-2">
+                            <div class="card-body">
+                                <div class="text-warning text-uppercase small font-weight-bold">Pending</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ pending_applications }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card border-left-danger shadow py-2">
+                            <div class="card-body">
+                                <div class="text-danger text-uppercase small font-weight-bold">Rejected</div>
+                                <div class="h3 mb-0 font-weight-bold text-gray-800">{{ rejected_applications }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Members Table -->
+                {% if applications %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Youth Name</th>
+                                <th>Contact</th>
+                                <th>Status</th>
+                                <th>Application Date</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in applications %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'view_youth' app.youth.id %}" class="text-decoration-none">
+                                        <strong>{{ app.youth.first_name }} {{ app.youth.last_name }}</strong>
+                                    </a><br>
+                                    <small class="text-muted">Age: {{ app.youth.age }}</small>
+                                </td>
+                                <td>
+                                    <small>
+                                        {% if app.youth.contact_number %}
+                                        <i class="bi bi-telephone"></i> {{ app.youth.contact_number }}<br>
+                                        {% endif %}
+                                        {% if app.youth.email %}
+                                        <i class="bi bi-envelope"></i> {{ app.youth.email }}
+                                        {% endif %}
+                                    </small>
+                                </td>
+                                <td>
+                                    <span class="badge {% if app.status == 'APPROVED' %}bg-success{% elif app.status == 'PENDING' %}bg-warning{% elif app.status == 'REJECTED' %}bg-danger{% else %}bg-secondary{% endif %}">
+                                        {{ app.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>{{ app.application_date|date:"M d, Y" }}</td>
+                                <td>
+                                    <small class="text-muted">{{ app.notes|default:"—" }}</small>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <div class="text-muted">
+                        <i class="bi bi-inbox display-4"></i><br>
+                        No applications yet for this program.
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Recommended Youth Section -->
+        {% if recommendations %}
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h5 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-star"></i> Recommended Youth ({{ recommendations.count }})
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Youth Name</th>
+                                <th>Age</th>
+                                <th>Education</th>
+                                <th>Match Score</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rec in recommendations|dictsort:"-match_score" %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'view_youth' rec.youth.id %}" class="text-decoration-none">
+                                        <strong>{{ rec.youth.first_name }} {{ rec.youth.last_name }}</strong>
+                                    </a>
+                                </td>
+                                <td>{{ rec.youth.age }}</td>
+                                <td><small>{{ rec.youth.get_education_display }}</small></td>
+                                <td>
+                                    <div class="progress" style="block-size: 25px;">
+                                        <div class="progress-bar {% if rec.match_score >= 80 %}bg-success{% elif rec.match_score >= 60 %}bg-info{% elif rec.match_score >= 40 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                             role="progressbar" 
+                                             style="inline-size: {{ rec.match_score }};" 
+                                             aria-valuenow="{{ rec.match_score }}" 
+                                             aria-valuemin="0" 
+                                             aria-valuemax="100">
+                                            <strong>{{ rec.match_score }}%</strong>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><small class="text-muted">{{ rec.reason|truncatechars:50 }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Sidebar - Program Capacity & Statistics -->
+    <div class="col-lg-4">
+        <!-- Capacity Card -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h5 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-pie-chart"></i> Capacity
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="fw-bold text-muted">Slot Availability</label>
+                    <p class="h4 mb-0">{{ availability_status }}</p>
+                </div>
+                {% if program.slot_limit > 0 %}
+                <div class="progress" style="block-size: 25px;">
+                    <div class="progress-bar" 
+                         role="progressbar" 
+                         style="inline-size: {% widthratio program.current_participants program.slot_limit 100 %}%;" 
+                         aria-valuenow="{{ program.current_participants }}" 
+                         aria-valuemin="0" 
+                         aria-valuemax="{{ program.slot_limit }}">
+                        <strong>{{ program.current_participants }}/{{ program.slot_limit }}</strong>
+                    </div>
+                </div>
+                <small class="text-muted">{{ program.current_participants }} of {{ program.slot_limit }} slots filled</small>
+                {% else %}
+                <p class="text-muted">Unlimited slots</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Budget Card -->
+        {% if program.budget > 0 %}
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h5 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-wallet2"></i> Budget
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="h5 mb-0">₱{{ program.budget|floatformat:2 }}</p>
+                <small class="text-muted">Total Budget Allocation</small>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Schedule Card -->
+        {% if program.schedule %}
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h5 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-calendar-event"></i> Schedule
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-0">{{ program.schedule }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Key Metrics Card -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h5 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-speedometer2"></i> Key Metrics
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="fw-bold text-muted">Created Date</label>
+                    <p class="mb-0">{{ program.created_date|date:"M d, Y" }}</p>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold text-muted">Last Updated</label>
+                    <p class="mb-0">{{ program.updated_date|date:"M d, Y" }}</p>
+                </div>
+                <div class="mb-3">
+                    <label class="fw-bold text-muted">Created By</label>
+                    <p class="mb-0">
+                        {% if program.created_by %}
+                            {{ program.created_by.get_full_name }}
+                        {% else %}
+                            &mdash;
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Target Demographics Card -->
+        {% if program.target_demographics %}
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h5 class="m-0 font-weight-bold text-primary">
+                    <i class="bi bi-graph-up"></i> Target Demographics
+                </h5>
+            </div>
+            <div class="card-body">
+                <small class="text-muted" style="line-height: 1.6;">
+                    {{ program.target_demographics|default:"No specific targeting criteria" }}
+                </small>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Action Buttons -->
+        <div class="card shadow">
+            <div class="card-body">
+                <a href="{% url 'edit_program' program.id %}" class="btn btn-primary btn-block w-100 mb-2">
+                    <i class="bi bi-pencil"></i> Edit Program
+                </a>
+                <a href="{% url 'delete_program' program.id %}" class="btn btn-danger btn-block w-100 mb-2">
+                    <i class="bi bi-trash"></i> Delete Program
+                </a>
+
+                {# Barangay sign-off: show to barangay officials and staff #}
+                {% if request.user.is_staff or request.user|has_attr:'barangayofficial' %}
+                <form method="post" action="{% url 'program_signoff' program.id %}" class="mb-0">
+                    {% csrf_token %}
+                    <input type="hidden" name="signature_type" value="BUTTON" />
+                    <input type="hidden" name="signature_data" value="Approved by {{ request.user.get_full_name }}" />
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-block w-100" name="mark_program_completed" value="1">
+                            <i class="bi bi-file-earmark-check"></i> Sign Program Completed
+                        </button>
+                    </div>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

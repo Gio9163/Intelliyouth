@@ -1,0 +1,216 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Personalized Recommendations - {{ youth.full_name }} - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Header with Youth Info -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-1">
+                        <i class="bi bi-person-badge text-primary"></i> {{ youth.full_name }}'s Personalized Recommendations
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Registration #{{ youth.registration_number }} | Age: {{ youth.age }} | Status: {{ youth.get_registration_status_display }}
+                    </p>
+                </div>
+                <a href="{% url 'view_youth' youth.id %}" class="btn btn-secondary">
+                    Back to Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Youth Profile Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-muted small mb-2">EDUCATION LEVEL</div>
+                    <h5 class="mb-0">{{ youth.get_education_display|default:"Not specified" }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-muted small mb-2">OCCUPATION</div>
+                    <h5 class="mb-0">{{ youth.get_occupation_display|default:"Not specified" }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-muted small mb-2">MONTHLY INCOME</div>
+                    <h5 class="mb-0">₱{{ youth.monthly_income|floatformat:0|default:"N/A" }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-muted small mb-2">INTERESTS</div>
+                    <h6 class="mb-0">{{ youth.interests|truncatewords:3|default:"Not specified" }}</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations Section -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 bg-light">
+            <h5 class="m-0 font-weight-bold text-primary">
+                <i class="bi bi-star-fill text-warning"></i> Recommended Programs
+            </h5>
+        </div>
+        <div class="card-body">
+            {% if recommendations %}
+                <div class="row">
+                    {% for rec in recommendations %}
+                        <div class="col-lg-6 mb-4">
+                            <div class="card h-100 shadow-sm hover-shadow" style="transition: all 0.3s ease;">
+                                <!-- Match Score Badge -->
+                                <div style="position: absolute; top: 10px; right: 10px; z-index: 10;">
+                                    <div class="badge bg-success" style="font-size: 1rem; padding: 0.5rem 0.75rem;">
+                                        {{ rec.match_score|floatformat:0 }}% Match
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <!-- Program Title -->
+                                    <h5 class="card-title mb-2">{{ rec.program.name }}</h5>
+
+                                    <!-- Program Details -->
+                                    <div class="mb-3">
+                                        <span class="badge bg-primary me-2">{{ rec.program.category }}</span>
+                                        {% if rec.program.duration %}
+                                            <span class="badge bg-info">{{ rec.program.duration }}</span>
+                                        {% endif %}
+                                    </div>
+
+                                    <!-- Program Description -->
+                                    <p class="card-text text-muted small mb-3">
+                                        {{ rec.program.description|truncatewords:30 }}
+                                    </p>
+
+                                    <!-- Match Reasons -->
+                                    {% if rec.reasons %}
+                                        <div class="alert alert-light mb-3 py-2">
+                                            <small><strong>Why this is recommended for you:</strong></small>
+                                            <ul class="mb-0 mt-2 ps-3">
+                                                {% for reason in rec.reasons %}
+                                                    <li><small class="text-muted">{{ reason }}</small></li>
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+                                    {% endif %}
+
+                                    <!-- Program Info -->
+                                    <div class="border-top pt-3">
+                                        <div class="row text-center">
+                                            <div class="col-6">
+                                                <small class="text-muted">Age Range</small>
+                                                <div class="h6 mb-0">
+                                                    {{ rec.program.min_age|default:"N/A" }} - {{ rec.program.max_age|default:"N/A" }}
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <small class="text-muted">Available Slots</small>
+                                                <div class="h6 mb-0">
+                                                    {{ rec.program.slot_limit|default:"Unlimited" }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="card-footer bg-light">
+                                    <a href="{% url 'programs' %}" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-eye"></i> Learn More
+                                    </a>
+                                    <a href="{% url 'add_application' youth.id %}?program_id={{ rec.program.id }}" class="btn btn-sm btn-success">
+                                        <i class="bi bi-check-circle"></i> Apply Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>No recommendations yet.</strong>
+                    This could mean that there are no active programs that match this youth's profile. 
+                    Check back later or add more programs to the system.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- How Recommendations Work -->
+    <div class="card shadow">
+        <div class="card-header py-3 bg-light">
+            <h5 class="m-0 font-weight-bold text-primary">
+                <i class="bi bi-question-circle"></i> Understanding Your Recommendations
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="text-primary">What We Consider:</h6>
+                    <ul class="list-unstyled ms-3">
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <small>Your age and education level</small></li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <small>Your current occupation status</small></li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <small>Your skills and interests</small></li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <small>Income and eligibility criteria</small></li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success"></i> <small>Program requirements</small></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-primary">Match Score Interpretation:</h6>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Excellent Match</small>
+                            <small>71-100%</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-success" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Good Match</small>
+                            <small>41-70%</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-warning" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Fair Match</small>
+                            <small>0-40%</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-info" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hover-shadow {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+.hover-shadow:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+</style>
+{% endblock %}

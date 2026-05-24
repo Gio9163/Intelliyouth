@@ -1,0 +1,155 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Search Youth - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Advanced Search</h6>
+    </div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <label>Search Text</label>
+                <input type="text" name="q" class="form-control" value="{{ query }}" placeholder="Name, ID, skills...">
+            </div>
+            
+            <div class="col-md-2">
+                <label>Min Age</label>
+                <input type="number" name="age_min" class="form-control" value="{{ filters.age_min }}" min="13" max="35">
+            </div>
+            
+            <div class="col-md-2">
+                <label>Max Age</label>
+                <input type="number" name="age_max" class="form-control" value="{{ filters.age_max }}" min="13" max="35">
+            </div>
+            
+            <div class="col-md-2">
+                <label>Gender</label>
+                <select name="gender" class="form-control">
+                    <option value="">All</option>
+                    <option value="M" {% if filters.gender == 'M' %}selected{% endif %}>Male</option>
+                    <option value="F" {% if filters.gender == 'F' %}selected{% endif %}>Female</option>
+                    <option value="O" {% if filters.gender == 'O' %}selected{% endif %}>Other</option>
+                </select>
+            </div>
+            
+            <div class="col-md-2">
+                <label>Education</label>
+                <select name="education" class="form-control">
+                    <option value="">All</option>
+                    {% for value, label in education_choices %}
+                    <option value="{{ value }}" {% if filters.education == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-md-2">
+                <label>Occupation</label>
+                <select name="occupation" class="form-control">
+                    <option value="">All</option>
+                    {% for value, label in occupation_choices %}
+                    <option value="{{ value }}" {% if filters.occupation == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-md-2">
+                <label>Barangay</label>
+                <select name="barangay" class="form-control">
+                    <option value="">All</option>
+                    {% for barangay in barangay_list %}
+                    <option value="{{ barangay }}" {% if filters.barangay == barangay %}selected{% endif %}>{{ barangay }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-12 mt-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Search
+                </button>
+                <a href="{% url 'search_youth' %}" class="btn btn-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if page_obj %}
+<div class="card shadow">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Search Results ({{ page_obj.paginator.count }})</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Education</th>
+                        <th>Occupation</th>
+                        <th>Barangay</th>
+                        <th>Income</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for youth in page_obj %}
+                    <tr>
+                        <td>
+                            <strong>{{ youth.full_name }}</strong><br>
+                            <small class="text-muted">{{ youth.registration_number }}</small>
+                        </td>
+                        <td>{{ youth.age }}</td>
+                        <td>{{ youth.get_education_display }}</td>
+                        <td>{{ youth.get_occupation_display }}</td>
+                        <td>{{ youth.barangay }}</td>
+                        <td>₱{{ youth.monthly_income|floatformat:2 }}</td>
+                        <td>
+                            <a href="{% url 'view_youth' youth.id %}" class="btn btn-sm btn-info">
+                                <i class="bi bi-eye-fill"></i> View
+                            </a>
+                            <a href="{% url 'edit_youth' youth.id %}" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil-fill"></i> Edit
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">Previous</a>
+                </li>
+                {% endif %}
+                
+                {% for i in page_obj.paginator.page_range %}
+                {% if i > page_obj.number|add:'-3' and i < page_obj.number|add:'3' %}
+                <li class="page-item {% if page_obj.number == i %}active{% endif %}">
+                    <a class="page-link" href="?page={{ i }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ i }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">Last</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

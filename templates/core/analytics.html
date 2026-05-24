@@ -1,0 +1,177 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Analytics - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Data Analytics Dashboard</h1>
+    <div class="btn-group" role="group">
+        <a href="{% url 'export_analytics_excel' %}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-file-earmark-excel"></i> Export Analytics (Excel)
+        </a>
+        <a href="{% url 'export_system_report_pdf' %}" class="btn btn-outline-info btn-sm">
+            <i class="bi bi-file-earmark-pdf"></i> System Report (PDF)
+        </a>
+        <a href="{% url 'export_system_report_excel' %}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-file-earmark-excel"></i> System Report (Excel)
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Education Distribution -->
+    <div class="col-lg-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Youth by Education Level</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-pie">
+                    <canvas id="educationChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Occupation Distribution -->
+    <div class="col-lg-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Youth by Occupation</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-pie">
+                    <canvas id="occupationChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Program Statistics -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">
+            <i class="bi bi-bar-chart-fill"></i> Program Performance Statistics
+        </h6>
+    </div>
+    <div class="card-body">
+        {% if program_stats %}
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Program Name</th>
+                        <th class="text-center">Total Applications</th>
+                        <th class="text-center">Approved</th>
+                        <th class="text-center">Completed</th>
+                        <th class="text-center">Success Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for program_name, stats in program_stats.items %}
+                    <tr>
+                        <td>
+                            <strong>{{ program_name }}</strong>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-primary">{{ stats.applications }}</span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-success">{{ stats.approved }}</span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-info">{{ stats.completed }}</span>
+                        </td>
+                        <td class="text-center">
+                            <div class="progress" style="block-size: 25px;">
+                                <div class="progress-bar bg-success" role="progressbar" 
+                                     style="inline-size: {{ stats.success_rate }}%;" 
+                                     aria-valuenow="{{ stats.success_rate }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                    <strong>{{ stats.success_rate }}%</strong>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Summary Statistics -->
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card border-0 bg-light text-center">
+                    <div class="card-body py-2">
+                        <h6 class="text-muted mb-1">Total Programs</h6>
+                        <h4 class="text-primary mb-0">{{ program_stats|length }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 bg-light text-center">
+                    <div class="card-body py-2">
+                        <h6 class="text-muted mb-1">Total Applications</h6>
+                        <h4 class="text-success mb-0">{{ total_applications }}</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 bg-light text-center">
+                    <div class="card-body py-2">
+                        <h6 class="text-muted mb-1">Avg Completion Rate</h6>
+                        <h4 class="text-info mb-0">{{ avg_completion_rate }}%</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 bg-light text-center">
+                    <div class="card-body py-2">
+                        <h6 class="text-muted mb-1">Overall Status</h6>
+                        <h4 class="text-warning mb-0">
+                            <span class="badge bg-success">Active</span>
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle-fill"></i> No program data available yet. 
+            Create programs and their applications to see performance statistics.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Education Chart
+const educationCtx = document.getElementById('educationChart').getContext('2d');
+const educationChart = new Chart(educationCtx, {
+    type: 'pie',
+    data: {
+        labels: [{% for edu, count in youth_by_education.items %}'{{ edu }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+        datasets: [{
+            data: [{% for edu, count in youth_by_education.items %}{{ count }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+            backgroundColor: ['#3498db', '#2ecc71', '#f39c12', '#e74c3c', '#9b59b6', '#1abc9c']
+        }]
+    }
+});
+
+// Occupation Chart
+const occupationCtx = document.getElementById('occupationChart').getContext('2d');
+const occupationChart = new Chart(occupationCtx, {
+    type: 'doughnut',
+    data: {
+        labels: [{% for occ, count in youth_by_occupation.items %}'{{ occ }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+        datasets: [{
+            data: [{% for occ, count in youth_by_occupation.items %}{{ count }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+            backgroundColor: ['#3498db', '#2ecc71', '#f39c12', '#e74c3c', '#9b59b6']
+        }]
+    }
+});
+</script>
+{% endblock %}

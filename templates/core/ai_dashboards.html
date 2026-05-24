@@ -1,0 +1,374 @@
+{% extends 'core/base.html' %}
+{% load dashboard_filters %}
+
+{% block title %}AI Dashboard - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 bg-primary text-white">
+                <h6 class="m-0 font-weight-bold">
+                    <i class="bi bi-robot"></i> IntelliYouth AI Dashboard
+                </h6>
+            </div>
+            <div class="card-body">
+                <!-- DFD Pipeline Visualization -->
+                <div class="text-center mb-5">
+                    <h4>🎯 DFD AI Pipeline Process</h4>
+                    <p class="text-muted">Following your Data Flow Diagram exactly</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-2">
+                            <div class="card border-primary shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        1
+                                    </div>
+                                    <i class="bi bi-people fa-2x text-primary mb-2"></i>
+                                    <h6>Data Collection</h6>
+                                    <small class="text-muted">Youth Profiling</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-1 text-center pt-5">
+                            <i class="bi bi-arrow-right fa-2x text-muted"></i>
+                        </div>
+                        
+                        <div class="col-md-2">
+                            <div class="card border-success shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        2
+                                    </div>
+                                    <i class="bi bi-cpu fa-2x text-success mb-2"></i>
+                                    <h6>Data Processing</h6>
+                                    <small class="text-muted">Validation & Cleaning</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-1 text-center pt-5">
+                            <i class="bi bi-arrow-right fa-2x text-muted"></i>
+                        </div>
+                        
+                        <div class="col-md-2">
+                            <div class="card border-warning shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="step-number bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        3
+                                    </div>
+                                    <i class="bi bi-graph-up fa-2x text-warning mb-2"></i>
+                                    <h6>AI Analysis</h6>
+                                    <small class="text-muted">Needs Detection</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-1 text-center pt-5">
+                            <i class="bi bi-arrow-right fa-2x text-muted"></i>
+                        </div>
+                        
+                        <div class="col-md-2">
+                            <div class="card border-info shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="step-number bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        4
+                                    </div>
+                                    <i class="bi bi-lightbulb fa-2x text-info mb-2"></i>
+                                    <h6>Recommendation</h6>
+                                    <small class="text-muted">Program Matching</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-1 text-center pt-5">
+                            <i class="bi bi-arrow-right fa-2x text-muted"></i>
+                        </div>
+                        
+                        <div class="col-md-2">
+                            <div class="card border-danger shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="step-number bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px; margin-bottom: 10px;">
+                                        5
+                                    </div>
+                                    <i class="bi bi-file-earmark-text fa-2x text-danger mb-2"></i>
+                                    <h6>Reporting</h6>
+                                    <small class="text-muted">Analytics & Insights</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-play-circle fa-3x text-primary mb-3"></i>
+                                <h5>Run DFD Pipeline</h5>
+                                <p class="text-muted">Execute complete AI process</p>
+                                <a href="{% url 'test_ai_pipeline' %}" class="btn btn-primary btn-block">
+                                    <i class="bi bi-play-fill"></i> Test Pipeline
+                                </a>
+                                <small class="text-muted mt-2 d-block">Follows your DFD exactly</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-robot fa-3x text-success mb-3"></i>
+                                <h5>Generate AI Recs</h5>
+                                <p class="text-muted">Smart program matching</p>
+                                <a href="{% url 'generate_recommendations' %}" class="btn btn-success btn-block">
+                                    <i class="bi bi-magic"></i> Generate All
+                                </a>
+                                <small class="text-muted mt-2 d-block">AI-powered recommendations</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="bi bi-graph-up fa-3x text-info mb-3"></i>
+                                <h5>View Analytics</h5>
+                                <p class="text-muted">System insights & trends</p>
+                                <a href="{% url 'system_ai_report' %}" class="btn btn-info btn-block">
+                                    <i class="bi bi-bar-chart"></i> System Report
+                                </a>
+                                <small class="text-muted mt-2 d-block">AI-generated analytics</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Predictive Insights -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="m-0 font-weight-bold"><i class="bi bi-stars"></i> AI Predictive Insights</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card bg-light border-left-warning">
+                                    <div class="card-body">
+                                        <h6 class="text-warning font-weight-bold">Youth Requiring Assistance</h6>
+                                        <h3 class="mb-2">{{ youth_in_need }}<span class="text-warning" style="font-size: 1rem;"> youth</span></h3>
+                                        <small class="text-muted">Unemployed or low-income youth requiring targeted programs</small>
+                                        <div class="progress mt-2">
+                                            <div class="progress-bar bg-warning" 
+                                                 style="width: {{ youth_in_need|multiply:100|divide:total_youth }}%"></div>
+                                        </div>
+                                        <small class="text-muted">{{ youth_in_need|multiply:100|divide:total_youth|floatformat:1 }}% of total youth</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="card bg-light border-left-success">
+                                    <div class="card-body">
+                                        <h6 class="text-success font-weight-bold">Youth Ready for Programs</h6>
+                                        <h3 class="mb-2">{{ youth_ready_for_programs }}<span class="text-success" style="font-size: 1rem;"> youth</span></h3>
+                                        <small class="text-muted">Students and educated youth ready for skill development</small>
+                                        <div class="progress mt-2">
+                                            <div class="progress-bar bg-success" 
+                                                 style="width: {{ youth_ready_for_programs|multiply:100|divide:total_youth }}%"></div>
+                                        </div>
+                                        <small class="text-muted">{{ youth_ready_for_programs|multiply:100|divide:total_youth|floatformat:1 }}% of total youth</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-light text-center">
+                                    <div class="card-body">
+                                        <h6 class="text-muted mb-2">Average Match Score</h6>
+                                        <h3 class="text-primary">{{ avg_match_score|floatformat:1 }}%</h3>
+                                        <small class="text-muted">AI recommendation quality indicator</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-light text-center">
+                                    <div class="card-body">
+                                        <h6 class="text-muted mb-2">Acceptance Rate</h6>
+                                        <h3 class="text-success">{{ acceptance_rate|floatformat:1 }}%</h3>
+                                        <small class="text-muted">{{ accepted_recommendations }} accepted out of {{ total_recommendations }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-light text-center">
+                                    <div class="card-body">
+                                        <h6 class="text-muted mb-2">AI Status</h6>
+                                        <h3 class="text-info">{{ ai_status }}</h3>
+                                        <small class="text-muted">System operational status</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="m-0 font-weight-bold">🤖 AI System Status</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-check-circle fa-2x text-success mb-2"></i>
+                                        <h4>Operational</h4>
+                                        <small class="text-muted">AI Engine Status</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-people fa-2x text-primary mb-2"></i>
+                                        <h4>{{ total_youth }}</h4>
+                                        <small class="text-muted">Youth Profiles</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-list-task fa-2x text-warning mb-2"></i>
+                                        <h4>{{ active_programs }}</h4>
+                                        <small class="text-muted">Active Programs</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 mb-3">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-lightbulb fa-2x text-info mb-2"></i>
+                                        <h4>{{ total_recommendations }}</h4>
+                                        <small class="text-muted">AI Recommendations</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent AI Activity -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold">📈 Recent AI Activity</h6>
+                        <a href="{% url 'view_recommendations' %}" class="btn btn-sm btn-primary">
+                            <i class="bi bi-eye"></i> View All
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        {% if recent_recommendations %}
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Youth</th>
+                                        <th>Program</th>
+                                        <th>Match Score</th>
+                                        <th>AI Model</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for rec in recent_recommendations %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ rec.youth.full_name }}</strong><br>
+                                            <small class="text-muted">{{ rec.youth.age }}y • {{ rec.youth.get_education_display }}</small>
+                                        </td>
+                                        <td>
+                                            {{ rec.program.name }}<br>
+                                            <small class="text-muted">{{ rec.program.get_category_display }}</small>
+                                        </td>
+                                        <td>
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar {% if rec.match_score > 0.7 %}bg-success{% elif rec.match_score > 0.5 %}bg-warning{% else %}bg-info{% endif %}" 
+                                                     style="width: {{ rec.match_score|floatformat:2 }}%">
+                                                    <strong>{{ rec.match_score|floatformat:2 }}</strong>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><small>{{ rec.ai_model.name|truncatechars:15 }}</small></td>
+                                        <td>{{ rec.date_generated|date:"M d" }}</td>
+                                        <td>
+                                            <span class="badge {% if rec.status == 'ACCEPTED' %}bg-success{% elif rec.status == 'PENDING' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                                {{ rec.status }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-lightbulb text-muted fa-4x mb-3"></i>
+                            <h4>No AI Activity Yet</h4>
+                            <p class="text-muted">Start by generating AI recommendations</p>
+                            <a href="{% url 'generate_recommendations' %}" class="btn btn-primary btn-lg">
+                                <i class="bi bi-robot"></i> Generate First Recommendations
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.step-number {
+    font-weight: bold;
+    font-size: 18px;
+}
+.card {
+    transition: transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.progress {
+    border-radius: 10px;
+    overflow: hidden;
+}
+.progress-bar {
+    font-size: 12px;
+    line-height: 20px;
+}
+.border-left-warning {
+    border-left: 4px solid #f6c23e !important;
+}
+.border-left-success {
+    border-left: 4px solid #1cc88a !important;
+}
+.border-left-primary {
+    border-left: 4px solid #4e73df !important;
+}
+.border-left-info {
+    border-left: 4px solid #36b9cc !important;
+}
+</style>
+{% endblock %}

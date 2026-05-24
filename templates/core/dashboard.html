@@ -1,0 +1,456 @@
+{% extends 'core/base.html' %}
+{% load dashboard_filters %}
+
+{% block title %}Dashboard - IntelliYouth{% endblock %}
+
+{% block content %}
+<div class="welcome-section">
+    <div class="row">
+        <div class="col-md-8">
+            <h1><i class="bi bi-robot"></i> Welcome to IntelliYouth!</h1>
+            <p class="lead">AI-Powered Barangay Youth Profiling & Program Recommendation System</p>
+            <small>Barangay San Jose, Norala, South Cotabato</small>
+        </div>
+        <div class="col-md-4 text-end">
+            {% if not ai_available %}
+            <div class="alert alert-warning alert-dismissible fade show d-inline-block">
+                <i class="bi bi-exclamation-triangle"></i>
+                <strong>AI Engine:</strong> Limited functionality
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- System Stats -->
+<div class="row">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card border-left-primary h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            Youth Profiles</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_youth }}</div>
+                        <div class="mt-2 mb-0 text-muted text-xs">
+                            <span class="text-success mr-2">
+                                <i class="bi bi-arrow-up"></i> Registered
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-people fa-2x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card border-left-success h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            Active Programs</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ active_programs }}</div>
+                        <div class="mt-2 mb-0 text-muted text-xs">
+                            <span>Total: {{ total_programs }}</span>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-list-task fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card border-left-warning h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            Needing Assistance</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ youth_needing_assistance }}</div>
+                        <div class="mt-2 mb-0 text-muted text-xs">
+                            <span>Unemployed/Low Income</span>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-hand-thumbs-up fa-2x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card border-left-info h-100">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                            AI Recommendations</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_recommendations }}</div>
+                        <div class="mt-2 mb-0 text-muted text-xs">
+                            <span>Generated</span>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="bi bi-lightbulb fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card shadow h-100">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'add_youth' %}" class="btn btn-primary btn-block">
+                            <i class="bi bi-person-plus"></i> Add Youth Profile
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="/admin/core/program/add/" class="btn btn-success btn-block">
+                            <i class="bi bi-plus-circle"></i> Add Program
+                        </a>
+                    </div>
+                    {% if user.is_staff %}
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'user_list' %}" class="btn btn-dark btn-block">
+                            <i class="bi bi-person-badge"></i> Manage Users
+                        </a>
+                    </div>
+                    {% endif %}
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'generate_recommendations' %}" class="btn btn-info btn-block">
+                            <i class="bi bi-robot"></i> Generate AI Recs
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'view_recommendations' %}" class="btn btn-warning btn-block">
+                            <i class="bi bi-lightbulb"></i> View Recommendations
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="{% url 'analytics' %}" class="btn btn-secondary btn-block">
+                            <i class="bi bi-graph-up"></i> View Analytics
+                        </a>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <a href="/admin/" class="btn btn-dark btn-block">
+                            <i class="bi bi-gear"></i> Admin Panel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow h-100">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Gender Distribution</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-pie">
+                    <canvas id="genderChart" width="100%" height="100"></canvas>
+                </div>
+                <div class="mt-4 text-center small">
+                    <span class="mr-2">
+                        <i class="bi bi-circle-fill text-primary"></i> Male: {{ youth_by_gender.M }}
+                    </span>
+                    <span class="mr-2">
+                        <i class="bi bi-circle-fill text-success"></i> Female: {{ youth_by_gender.F }}
+                    </span>
+                    <span>
+                        <i class="bi bi-circle-fill text-info"></i> Other: {{ youth_by_gender.O }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analytics Section -->
+<div class="row mt-4">
+    <div class="col-lg-6">
+        <div class="card shadow h-100">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Employment Status Distribution</h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-bar">
+                    <canvas id="occupationChart" width="100%" height="80"></canvas>
+                </div>
+                <div class="mt-3 text-center small">
+                    <div class="row">
+                        <div class="col-6">
+                            <small class="text-muted">Employed: <strong>{{ occupation_dist.EMPLOYED }}</strong></small>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Unemployed: <strong>{{ occupation_dist.UNEMPLOYED }}</strong></small>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Student: <strong>{{ occupation_dist.STUDENT }}</strong></small>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">Self-Employed: <strong>{{ occupation_dist.SELF_EMPLOYED }}</strong></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card shadow h-100">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Age Group Distribution</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="mb-2">
+                            <h6 class="mb-0">15-18</h6>
+                            <h5 class="text-primary mb-0">{{ age_groups|get_item:"15-18" }}</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-2">
+                            <h6 class="mb-0">19-24</h6>
+                            <h5 class="text-success mb-0">{{ age_groups|get_item:"19-24" }}</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-2">
+                            <h6 class="mb-0">25-30</h6>
+                            <h5 class="text-warning mb-0">{{ age_groups|get_item:"25-30" }}</h5>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-2">
+                            <h6 class="mb-0">30+</h6>
+                            <h5 class="text-danger mb-0">{{ age_groups|get_item:"30+" }}</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <div class="progress" style="height: 24px;">
+                        <div class="progress-bar bg-primary" role="progressbar" 
+                             style="width: {{ age_groups|get_item:"15-18"|divide:total_youth|multiply:100 }}%;" 
+                             aria-valuenow="{{ age_groups|get_item:"15-18" }}" aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: {{ age_groups|get_item:"19-24"|divide:total_youth|multiply:100 }}%;" 
+                             aria-valuenow="{{ age_groups|get_item:"19-24" }}" aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                        <div class="progress-bar bg-warning" role="progressbar" 
+                             style="width: {{ age_groups|get_item:"25-30"|divide:total_youth|multiply:100 }}%;" 
+                             aria-valuenow="{{ age_groups|get_item:"25-30" }}" aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                        <div class="progress-bar bg-danger" role="progressbar" 
+                             style="width: {{ age_groups|get_item:"30+"|divide:total_youth|multiply:100 }}%;" 
+                             aria-valuenow="{{ age_groups|get_item:"30+" }}" aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Programs & AI Insights -->
+<div class="row mt-4">
+    <div class="col-lg-6">
+        <div class="card shadow h-100">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Top Recommended Programs</h6>
+            </div>
+            <div class="card-body">
+                {% if top_programs %}
+                <div class="list-group">
+                    {% for program in top_programs %}
+                    <a href="{% url 'program_list' %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">{{ program.name }}</h6>
+                            <span class="badge bg-primary">{{ program.rec_count }} recs</span>
+                        </div>
+                        <p class="mb-1 small text-muted">{{ program.category }}</p>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted text-center">No program recommendations generated yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card shadow h-100">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">System Insights & Recommendations</h6>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info" role="alert">
+                    <strong><i class="bi bi-lightbulb"></i> AI Analysis Summary:</strong>
+                    <ul class="mb-0 mt-2">
+                        <li>Total youth profiled: <strong>{{ total_youth }}</strong></li>
+                        <li>Youth requiring assistance: <strong>{{ youth_needing_assistance }}</strong> ({{ youth_needing_assistance|multiply:100|divide:total_youth|floatformat:1 }}%)</li>
+                        <li>Programs available: <strong>{{ total_programs }}</strong> ({{ active_programs }} active)</li>
+                        <li>Total recommendations generated: <strong>{{ total_recommendations }}</strong></li>
+                    </ul>
+                </div>
+                <div class="alert alert-success" role="alert">
+                    <strong><i class="bi bi-check-circle"></i> Next Steps:</strong>
+                    <ol class="mb-0 mt-2 small">
+                        <li>Review pending applications: <strong>{{ pending_applications }}</strong></li>
+                        <li>Generate new recommendations for recent youth registrations</li>
+                        <li>Monitor program participation rates and outcomes</li>
+                        <li>Generate reports for community planning</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activities -->
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Recent Youth Registrations</h6>
+                <a href="{% url 'youth_list' %}" class="btn btn-sm btn-primary">View All</a>
+            </div>
+            <div class="card-body">
+                {% if recent_youth %}
+                <div class="list-group">
+                    {% for youth in recent_youth %}
+                    <div class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">{{ youth.first_name }} {{ youth.last_name }}</h6>
+                            <small>{{ youth.date_registered|timesince }} ago</small>
+                        </div>
+                        <p class="mb-1">
+                            <span class="badge bg-primary">{{ youth.age }} years</span>
+                            <span class="badge bg-secondary">{{ youth.get_gender_display }}</span>
+                            <span class="badge bg-info">{{ youth.get_education_display }}</span>
+                        </p>
+                        <small class="text-muted">{{ youth.barangay }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">No youth profiles yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Recent AI Recommendations</h6>
+                <a href="{% url 'view_recommendations' %}" class="btn btn-sm btn-primary">View All</a>
+            </div>
+            <div class="card-body">
+                {% if recent_recommendations %}
+                <div class="list-group">
+                    {% for rec in recent_recommendations %}
+                    <div class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">{{ rec.youth.first_name }} {{ rec.youth.last_name }}</h6>
+                            <span class="badge {% if rec.match_score > 0.7 %}bg-success{% elif rec.match_score > 0.5 %}bg-warning{% else %}bg-info{% endif %}">
+                                {{ rec.match_score|floatformat:2 }}
+                            </span>
+                        </div>
+                        <p class="mb-1">{{ rec.program.name }}</p>
+                        <small class="text-muted">{{ rec.reason|truncatechars:100 }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">No recommendations generated yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Gender Distribution Chart
+const genderCtx = document.getElementById('genderChart').getContext('2d');
+const genderChart = new Chart(genderCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Male', 'Female', 'Other'],
+        datasets: [{
+            data: [{{ youth_by_gender.M }}, {{ youth_by_gender.F }}, {{ youth_by_gender.O }}],
+            backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc'],
+            hoverBackgroundColor: ['#2e59d9', '#17a673', '#2c9faf'],
+            hoverBorderColor: "rgba(234, 236, 244, 1)",
+        }],
+    },
+    options: {
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        cutout: '70%',
+    },
+});
+
+// Occupation Distribution Chart
+const occupationCtx = document.getElementById('occupationChart').getContext('2d');
+const occupationChart = new Chart(occupationCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Employed', 'Unemployed', 'Student', 'Self-Employed'],
+        datasets: [{
+            label: 'Youth Count',
+            data: [{{ occupation_dist.EMPLOYED }}, {{ occupation_dist.UNEMPLOYED }}, {{ occupation_dist.STUDENT }}, {{ occupation_dist.SELF_EMPLOYED }}],
+            backgroundColor: ['#1cc88a', '#f6c23e', '#4e73df', '#858796'],
+            borderColor: ['#1cc88a', '#f6c23e', '#4e73df', '#858796'],
+            borderWidth: 1,
+        }],
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                display: true
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    },
+});
+</script>
+{% endblock %}
